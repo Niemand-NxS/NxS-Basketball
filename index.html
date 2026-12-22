@@ -77,6 +77,43 @@ button[disabled]{opacity:.4}
 #bSwitch{right:108px;bottom:104px;width:56px;height:56px}
 #bPause{right:12px;top:max(8px,env(safe-area-inset-top));width:44px;height:44px}
 #rotate{position:fixed;bottom:200px;width:100%;text-align:center;color:var(--paper);font-size:12px;display:none;z-index:2;pointer-events:none}
+
+/* ---------- Randlos: alles läuft weich ineinander ---------- */
+.screen{justify-content:flex-start;padding:0;transform:none;background:linear-gradient(90deg,rgba(14,11,10,.94),rgba(14,11,10,.8) 30%,rgba(14,11,10,.35) 60%,transparent 85%);transition:opacity .6s ease,visibility 0s .6s}
+.screen.on{transition:opacity .7s ease}
+#pause,#end{justify-content:center;background:radial-gradient(ellipse 75% 95% at 50% 50%,rgba(14,11,10,.93),rgba(14,11,10,.7) 45%,rgba(14,11,10,.25) 100%)}
+.panel,#setup .panel{background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;margin-left:max(0px,calc(4vw - 20px))}
+#pause .panel,#end .panel{margin:0}
+#main{background:none}
+button,button.main,.row button{border:0;border-radius:0;box-shadow:none;transform:none;-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(90deg,rgba(244,239,226,.09),transparent 90%);color:var(--paper);margin-top:4px}
+button:hover,button:focus{border:0;box-shadow:none;background:linear-gradient(90deg,rgba(232,112,36,.55),transparent 95%);transform:translateX(8px)}
+button.main{background:linear-gradient(90deg,rgba(232,112,36,.9),rgba(232,112,36,.25) 65%,transparent)}
+button.main:hover,button.main:focus{background:linear-gradient(90deg,#ff8a3d,rgba(232,112,36,.45) 70%,transparent);box-shadow:none}
+.pad button{background:radial-gradient(closest-side,rgba(244,239,226,.12),transparent)}
+.pad button:hover,.pad button:focus{background:radial-gradient(closest-side,rgba(232,112,36,.75),transparent);transform:none}
+.code{border:0;background:radial-gradient(closest-side,rgba(232,112,36,.28),transparent)}
+td,th{border:0}
+tr:nth-child(even){background:linear-gradient(90deg,rgba(244,239,226,.08),transparent)}
+.hero,#setup .hero{border-radius:0;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
+.cards{gap:0;margin:0 -3vw}
+button.card,button.card:hover,button.card:focus,button.card.main,button.card.main:hover,button.card.main:focus{background:none;border:0;border-radius:0;box-shadow:none;margin:0;transform:none;padding:14px 3vw 14px max(16px,4vw)}
+button.card:after{display:none}
+button.card,button.card:hover,button.card:focus{justify-content:flex-start}
+#main{background:linear-gradient(0deg,rgba(14,11,10,.96),rgba(14,11,10,.75) 45%,transparent 75%)}
+button.card i{opacity:.55;transition:opacity .6s,transform .8s ease;-webkit-mask-image:radial-gradient(ellipse 52% 52% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 52% 52% at 50% 50%,#000 40%,transparent 100%)}
+button.card:hover i,button.card:focus i{opacity:1;transform:scale(1.12)}
+button.card b,button.card span{text-shadow:0 2px 12px #000;transition:color .4s,transform .4s}
+button.card:hover b,button.card:focus b{color:var(--orange);transform:translateY(-6px)}
+.row button{min-width:150px;margin:0}
+#bg i{transition:opacity 2.4s ease,transform 10s linear}
+.screen.on button,.screen.on .hero,.screen.on h1,.screen.on h2{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
+.screen.on button:nth-of-type(2){animation-delay:.07s}
+.screen.on button:nth-of-type(3){animation-delay:.14s}
+.screen.on button:nth-of-type(4){animation-delay:.21s}
+.screen.on button:nth-of-type(n+5){animation-delay:.28s}
+@keyframes rise{from{opacity:0;translate:-28px 0}}
+@media(max-width:600px){.screen{background:rgba(14,11,10,.6)}.cards{margin:0}}
+@media(prefers-reduced-motion:reduce){.screen.on *{animation:none!important}}
 </style>
 </head>
 <body>
