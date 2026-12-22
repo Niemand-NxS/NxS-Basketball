@@ -114,6 +114,22 @@ button.card:hover b,button.card:focus b{color:var(--orange);transform:translateY
 @keyframes rise{from{opacity:0;translate:-28px 0}}
 @media(max-width:600px){.screen{background:rgba(14,11,10,.6)}.cards{margin:0}}
 @media(prefers-reduced-motion:reduce){.screen.on *{animation:none!important}}
+
+/* ---------- Feine dunkelblaue Rahmen, eckig ---------- */
+:root{--line:#2e4a86}
+*{border-radius:0!important}
+#touch .t,#knob{border-radius:50%!important}
+.panel,#setup .panel{border:1px solid var(--line);background:rgba(14,11,10,.55);margin:0 max(14px,4vw)}
+#pause .panel,#end .panel{margin:0 14px}
+.hero,#setup .hero{border:1px solid var(--line);-webkit-mask-image:none;mask-image:none}
+.code{border:1px solid var(--line)}
+td,th{border:1px solid var(--line)}
+.cards{gap:12px;margin:0}
+button.card,button.card:hover,button.card:focus,button.card.main,button.card.main:hover,button.card.main:focus{border:1px solid var(--line);margin:0;padding:14px}
+button.card:hover,button.card:focus{border-color:#5a7bc4}
+button.card:after{display:block}
+button.card i{opacity:.85;-webkit-mask-image:none;mask-image:none}
+#hud,#meter,#meter b{border:1px solid var(--line)}
 </style>
 </head>
 <body>
