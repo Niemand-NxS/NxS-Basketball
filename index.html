@@ -213,6 +213,12 @@ button.card,button.card:hover,button.card:focus{height:auto;min-height:0}
 @media(max-width:600px){.cards{grid-template-columns:1fr 1fr}.cards .card:first-child{grid-row:auto;grid-column:1/-1}.cards .card:last-child{grid-column:1/-1}}
 #map,#map{width:190px;height:108px;opacity:.95;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 @media(max-width:900px){#map{width:144px;height:82px}}
+#touch #stick{opacity:var(--stick-a,.6)}
+#touch #stick.down{opacity:1}
+#stickDemo{display:none;position:fixed;z-index:30;align-items:center;justify-content:center;border-radius:50%;opacity:var(--stick-a,.6);background:radial-gradient(closest-side,transparent 40%,rgba(46,74,134,.6)),rgba(14,11,10,.6);touch-action:none;cursor:grab}
+#stickDemo div{border-radius:50%;background:linear-gradient(135deg,#ff9a45,var(--orange));pointer-events:none}
+#stickset .panel{margin-left:auto;margin-right:0}
+#stickset .panel button{padding-top:6px;padding-bottom:6px}
 </style>
 </head>
 <body>
@@ -235,7 +241,7 @@ button.card,button.card:hover,button.card:focus{height:auto;min-height:0}
 <div id="bg" class="on"><i></i><i></i></div>
 
 <div class="screen on" id="main"><div class="home">
-  <header><h1><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="-40 -92 680 254" role="img" aria-label="NxS Hoops"><g transform="translate(24) skewX(-10)"><path d="M136 -42C190 -86 258 -78 318 -12C250 -58 190 -60 136 -42Z" fill="#f4efe2"/><path d="M160 -26C202 -44 236 -38 270 -12C232 -28 202 -32 160 -26Z" fill="#e87024"/><g transform="translate(9 11)"><path transform="translate(0)" d="M0 0H34V53H66V0H100V140H66V87H34V140H0Z" fill="#2e4a86" fill-rule="evenodd"/><path transform="translate(110)" d="M30 0H75L105 30V110L75 140H30L0 110V30ZM44 34L34 44V96L44 106H61L71 96V44L61 34Z" fill="#2e4a86" fill-rule="evenodd"/><path transform="translate(377)" d="M0 0H72L102 30V62L72 92H34V140H0ZM34 32V60H62L68 54V38L62 32Z" fill="#2e4a86" fill-rule="evenodd"/><path transform="translate(489)" d="M100 0V32H40L34 38V46L40 52H72L100 80V112L72 140H0V108H62L68 102V92L62 86H28L0 58V28L28 0Z" fill="#2e4a86" fill-rule="evenodd"/><circle cx="296" cy="70" r="73" fill="#2e4a86"/></g><path transform="translate(0)" d="M0 0H34V53H66V0H100V140H66V87H34V140H0Z" fill="#f4efe2" fill-rule="evenodd"/><path transform="translate(110)" d="M30 0H75L105 30V110L75 140H30L0 110V30ZM44 34L34 44V96L44 106H61L71 96V44L61 34Z" fill="#f4efe2" fill-rule="evenodd"/><path transform="translate(377)" d="M0 0H72L102 30V62L72 92H34V140H0ZM34 32V60H62L68 54V38L62 32Z" fill="#f4efe2" fill-rule="evenodd"/><path transform="translate(489)" d="M100 0V32H40L34 38V46L40 52H72L100 80V112L72 140H0V108H62L68 102V92L62 86H28L0 58V28L28 0Z" fill="#f4efe2" fill-rule="evenodd"/><circle cx="296" cy="70" r="73" fill="#e87024"/><g fill="none" stroke="#14110f" stroke-width="7"><path d="M296 -3V143M223 70H369M245 19C283 45 283 95 245 121M347 19C309 45 309 95 347 121"/></g><path d="M0 -68H127V-14H0Z" fill="#e87024"/><g fill="#14110f" transform="translate(9 -61)"><path d="M0 40V0H12L22 20V0H34V40H22L12 20V40Z"/><path d="M40 10H53L58 19L63 10H76L65 25L76 40H63L58 31L53 40H40L51 25Z"/><path transform="translate(80) scale(.2857)" d="M100 0V32H40L34 38V46L40 52H72L100 80V112L72 140H0V108H62L68 102V92L62 86H28L0 58V28L28 0Z"/></g></g></svg></h1><p class="sub">Prototyp 0.14 · Early Beta</p></header>
+  <header><h1><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="-40 -92 680 254" role="img" aria-label="NxS Hoops"><g transform="translate(24) skewX(-10)"><path d="M136 -42C190 -86 258 -78 318 -12C250 -58 190 -60 136 -42Z" fill="#f4efe2"/><path d="M160 -26C202 -44 236 -38 270 -12C232 -28 202 -32 160 -26Z" fill="#e87024"/><g transform="translate(9 11)"><path transform="translate(0)" d="M0 0H34V53H66V0H100V140H66V87H34V140H0Z" fill="#2e4a86" fill-rule="evenodd"/><path transform="translate(110)" d="M30 0H75L105 30V110L75 140H30L0 110V30ZM44 34L34 44V96L44 106H61L71 96V44L61 34Z" fill="#2e4a86" fill-rule="evenodd"/><path transform="translate(377)" d="M0 0H72L102 30V62L72 92H34V140H0ZM34 32V60H62L68 54V38L62 32Z" fill="#2e4a86" fill-rule="evenodd"/><path transform="translate(489)" d="M100 0V32H40L34 38V46L40 52H72L100 80V112L72 140H0V108H62L68 102V92L62 86H28L0 58V28L28 0Z" fill="#2e4a86" fill-rule="evenodd"/><circle cx="296" cy="70" r="73" fill="#2e4a86"/></g><path transform="translate(0)" d="M0 0H34V53H66V0H100V140H66V87H34V140H0Z" fill="#f4efe2" fill-rule="evenodd"/><path transform="translate(110)" d="M30 0H75L105 30V110L75 140H30L0 110V30ZM44 34L34 44V96L44 106H61L71 96V44L61 34Z" fill="#f4efe2" fill-rule="evenodd"/><path transform="translate(377)" d="M0 0H72L102 30V62L72 92H34V140H0ZM34 32V60H62L68 54V38L62 32Z" fill="#f4efe2" fill-rule="evenodd"/><path transform="translate(489)" d="M100 0V32H40L34 38V46L40 52H72L100 80V112L72 140H0V108H62L68 102V92L62 86H28L0 58V28L28 0Z" fill="#f4efe2" fill-rule="evenodd"/><circle cx="296" cy="70" r="73" fill="#e87024"/><g fill="none" stroke="#14110f" stroke-width="7"><path d="M296 -3V143M223 70H369M245 19C283 45 283 95 245 121M347 19C309 45 309 95 347 121"/></g><path d="M0 -68H127V-14H0Z" fill="#e87024"/><g fill="#14110f" transform="translate(9 -61)"><path d="M0 40V0H12L22 20V0H34V40H22L12 20V40Z"/><path d="M40 10H53L58 19L63 10H76L65 25L76 40H63L58 31L53 40H40L51 25Z"/><path transform="translate(80) scale(.2857)" d="M100 0V32H40L34 38V46L40 52H72L100 80V112L72 140H0V108H62L68 102V92L62 86H28L0 58V28L28 0Z"/></g></g></svg></h1><p class="sub">Prototyp 0.15 · Early Beta</p></header>
   <div class="cards">
     <button class="card main" data-go="setup"><i data-art="dunk"></i><b>SPIELEN</b><span>→</span></button>
     <button class="card" data-go="online"><i data-art="street"></i><b>ONLINE</b><span>bis 4</span></button>
@@ -349,9 +355,18 @@ button.card,button.card:hover,button.card:focus{height:auto;min-height:0}
   <button data-go="back" data-back>ZURÜCK</button>
 </div></div>
 
+<div class="screen" id="stickset"><div class="panel">
+  <h2>JOYSTICK</h2>
+  <p class="sub">Zieh den Joystick links dorthin, wo er liegen soll.</p>
+  <button data-opt="sSize"></button><button data-opt="sAlpha"></button><button data-opt="sSens"></button><button data-opt="sMode"></button>
+  <button data-act="stickreset">ZURÜCKSETZEN</button>
+  <button data-go="options" data-back>FERTIG</button>
+</div></div>
+
 <div class="screen" id="options"><div class="panel">
   <h2>OPTIONEN</h2>
   <button data-opt="gfx"></button><button data-opt="sound"></button><button data-opt="touch"></button><button data-opt="cam"></button><button data-opt="music"></button><button data-opt="replay"></button>
+  <button data-go="stickset">JOYSTICK ANPASSEN <span>→</span></button>
   <button data-go="back" data-back>ZURÜCK</button>
 </div></div>
 
@@ -421,6 +436,10 @@ const COLORS=TEAMS.map(t=>t.c);
 const ROLES=[{n:'Guard',spd:1.06,sht:1,three:1.1,dnk:.9,def:1,reb:.85},{n:'Flügel',spd:1,sht:1.05,three:1,dnk:1,def:1,reb:1},{n:'Center',spd:.92,sht:.95,three:.72,dnk:1.18,def:1.08,reb:1.3}];
 const NUMBERS=[4,7,11,23,9,32];
 const OPTS={
+  sSize:['Größe',['Klein','Normal','Groß','Sehr groß']],
+  sAlpha:['Sichtbarkeit',['Blass','Normal','Kräftig']],
+  sSens:['Sprint-Weg',['Normal','Kurz','Lang']],
+  sMode:['Position',['Wo du tippst','Fest']],
   mode:['Modus',['1 Spieler vs CPU','2 Spieler lokal']],
   size:['Teams',['1 gegen 1','2 gegen 2','3 gegen 3']],
   diff:['CPU',['Leicht','Mittel','Schwer']],
@@ -437,7 +456,7 @@ const OPTS={
   touch:['Touch-Tasten',['Auto','An','Aus']],
   cam:['Kamera',['Folgt dem Ball','Ganzes Feld']]
 };
-const cfg={mode:0,size:1,diff:1,time:1,team0:0,team1:1,arena:0,gfx:0,sound:0,ball:0,fouls:0,replay:0,music:0,touch:0,cam:0};
+const cfg={sSize:1,sAlpha:1,sSens:0,sMode:0,sx:null,sy:null,mode:0,size:1,diff:1,time:1,team0:0,team1:1,arena:0,gfx:0,sound:0,ball:0,fouls:0,replay:0,music:0,touch:0,cam:0};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('nxs-hoops')||'{}'))}catch(e){}
 function save(){try{localStorage.setItem('nxs-hoops',JSON.stringify(cfg))}catch(e){}}
 function labels(){document.querySelectorAll('[data-opt]').forEach(b=>{const k=b.dataset.opt;b.innerHTML=OPTS[k][0]+' <span>‹ '+OPTS[k][1][cfg[k]]+' ›</span>'})}
@@ -447,6 +466,7 @@ function cycle(k,d){
   if(k==='gfx'){applyGfx();arenaId=-1;setArena(cfg.arena)}
   if(k==='arena'){setArena(cfg.arena);arenaArt()}
   if(k==='ball')applyBall();
+  if(k[0]==='s'&&OPTS[k]&&/^s[A-Z]/.test(k))applyStick();
   save();labels();teamInfo();
 }
 
@@ -1418,34 +1438,61 @@ for(const [id,k] of [['bShoot','shoot'],['bPass','pass'],['bSwitch','switch'],['
 }
 $('bPause').addEventListener('pointerdown',()=>pauseGame());
 let stickId=null,sc={x:0,y:0};
-const zone=$('stickZone'),stick=$('stick'),knob=$('knob'),RAD=62,DEAD=.12;
-function placeStick(){
-  sc.x=clamp(sc.x,70,innerWidth*.5);sc.y=clamp(sc.y,70,innerHeight-70);
-  stick.style.left=(sc.x-70)+'px';stick.style.top=(sc.y-70)+'px';stick.style.bottom='auto';
+const zone=$('stickZone'),stick=$('stick'),knob=$('knob'),DEAD=.12,demo=document.createElement('div');
+let RAD=62;
+// Eigene Joystick-Einstellungen: Größe, Sichtbarkeit, Sprint-Weg, Ruheposition
+const stickSize=()=>[112,140,170,200][cfg.sSize]||140;
+function stickHome(){
+  const r=stickSize()/2,w=innerWidth,h=innerHeight;
+  const x=cfg.sx===null?28+r:cfg.sx*w,y=cfg.sy===null?h-28-r:cfg.sy*h;
+  return {x:clamp(x,r+6,Math.max(r+6,w*.45)),y:clamp(y,Math.max(r+6,h*.34),h-r-6)};
+}
+function drawStick(el,k,c){
+  const d=stickSize(),n=Math.round(d*.4);
+  Object.assign(el.style,{left:(c.x-d/2)+'px',top:(c.y-d/2)+'px',bottom:'auto',width:d+'px',height:d+'px'});
+  Object.assign(k.style,{width:n+'px',height:n+'px'});
+}
+function applyStick(){
+  RAD=stickSize()*.44;
+  document.documentElement.style.setProperty('--stick-a',[.35,.6,.95][cfg.sAlpha]);
+  if(stickId===null)drawStick(stick,knob,stickHome());
+  drawStick(demo,demo.firstChild,stickHome());
 }
 function moveStick(e){
   let dx=e.clientX-sc.x,dy=e.clientY-sc.y;
   const d=Math.hypot(dx,dy),k=d>RAD?RAD/d:1;dx*=k;dy*=k;
   knob.style.transform=`translate(${dx}px,${dy}px)`;
   // Abstand zur Mitte = Tempo: innen gehen, außen sprinten
-  const m=Math.min(1,d/RAD),v=m<DEAD?0:Math.min(1,(m-DEAD)/(.95-DEAD));
+  const m=Math.min(1,d/(RAD*[1,.7,1.35][cfg.sSens])),v=m<DEAD?0:Math.min(1,(m-DEAD)/(.95-DEAD));
   stick.classList.toggle('full',v>.8);
   touch.x=d?dx/Math.min(d,RAD)*v:0;touch.y=d?dy/Math.min(d,RAD)*v:0;
 }
 function resetStick(){
   stickId=null;touch.x=touch.y=0;touch.shoot=touch.pass=touch.sprint=touch.switch=touch.move=false;
-  knob.style.transform='';stick.style.left=stick.style.top=stick.style.bottom='';stick.classList.remove('down','full');
+  knob.style.transform='';stick.classList.remove('down','full');drawStick(stick,knob,stickHome());
 }
 zone.addEventListener('pointerdown',e=>{
   e.preventDefault();if(stickId!==null)return;
   stickId=e.pointerId;try{zone.setPointerCapture(stickId)}catch(_){}
-  sc={x:e.clientX,y:e.clientY};placeStick();stick.classList.add('down');moveStick(e);
+  sc=cfg.sMode?stickHome():{x:e.clientX,y:e.clientY};drawStick(stick,knob,sc);stick.classList.add('down');moveStick(e);
 });
 zone.addEventListener('pointermove',e=>{if(e.pointerId===stickId)moveStick(e)});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])zone.addEventListener(ev,e=>{
   if(e.pointerId!==stickId)return;
-  stickId=null;touch.x=touch.y=0;knob.style.transform='';stick.style.left=stick.style.top=stick.style.bottom='';stick.classList.remove('down','full');
+  stickId=null;touch.x=touch.y=0;knob.style.transform='';stick.classList.remove('down','full');drawStick(stick,knob,stickHome());
 });
+// Vorschau zum Verschieben
+demo.id='stickDemo';demo.appendChild(document.createElement('div'));document.body.appendChild(demo);
+let grab=null;
+demo.addEventListener('pointerdown',e=>{e.preventDefault();const c=stickHome();grab={id:e.pointerId,dx:c.x-e.clientX,dy:c.y-e.clientY};demo.setPointerCapture(e.pointerId)});
+demo.addEventListener('pointermove',e=>{
+  if(!grab||e.pointerId!==grab.id)return;
+  cfg.sx=(e.clientX+grab.dx)/innerWidth;cfg.sy=(e.clientY+grab.dy)/innerHeight;
+  const c=stickHome();cfg.sx=c.x/innerWidth;cfg.sy=c.y/innerHeight;applyStick();
+});
+for(const ev of ['pointerup','pointercancel'])demo.addEventListener(ev,()=>{if(grab){grab=null;save()}});
+function stickReset(){Object.assign(cfg,{sSize:1,sAlpha:1,sSens:0,sMode:0,sx:null,sy:null});applyStick();save();labels()}
+addEventListener('resize',applyStick);applyStick();
 addEventListener('contextmenu',e=>e.preventDefault());
 
 function pads(){try{return Array.from(navigator.getGamepads()).filter(Boolean)}catch(e){return[]}}
@@ -1630,6 +1677,7 @@ function show(id){
   arenaArt();
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
   current=id;
+  demo.style.display=id==='stickset'?'flex':'none';if(id==='stickset')applyStick();
   if(id){const b=$(id).querySelector('button.main')||$(id).querySelector('button');b&&b.focus()}
 }
 function pauseGame(){if(state!=='play'||paused)return;resetStick();paused=true;for(const k in keys)keys[k]=false;show('pause')}
@@ -1641,7 +1689,7 @@ function act(b){
   else if(go){
     if(go==='back')show(backTo);
     else{
-      if(go==='controls'||go==='options')backTo=current;
+      if((go==='controls'||go==='options')&&current!=='stickset')backTo=current;
       if(go==='join'){typed='';typeDigit('<');$('joinInfo').textContent=''}
       if(go==='stats')showStats();if(go==='tour')tourScreen();if(go==='setup')teamInfo();
       show(go);if(go==='host')host();
@@ -1658,6 +1706,7 @@ function act(b){
   }
   else if(a==='training')start(true);
   else if(a==='netstart')startOnline();
+  else if(a==='stickreset')stickReset();
   else if(a==='tour')tourStart();
   else if(a==='tourquit'){tour.team=-1;tour.round=0;keep('nxs-tour',tour);tourScreen()}
   else if(a==='three')start(true,{mode:'three',team0:cfg.team0});

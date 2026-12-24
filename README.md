@@ -10,4 +10,4 @@ Basketball-Prototyp (Early Beta). `index.html` im Browser öffnen; Three.js r128
 - Wiederholungen, Zuschauerton, Soundeffekte, Menümusik
 - Online für bis zu 4 Geräte per 5-stelligem Raumcode (PeerJS, der Host rechnet das Spiel)
 - 6 Stadien (inklusive Weihnachtsplatz), Menü mit Cinematic Shots; `thumbnail.png` (1280×800, 16:10) für den HUB
-- Steuerung: PC, Touch, Controller (Belegung im Menü)
+- Steuerung: PC, Touch, Controller (Belegung im Menü); Joystick in den Optionen anpassbar
